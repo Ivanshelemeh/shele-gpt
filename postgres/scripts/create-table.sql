@@ -53,3 +53,5 @@ CREATE TABLE IF NOT EXISTS vector_store (
 -- Индекс HNSW для быстрого векторного поиска
 CREATE INDEX IF NOT EXISTS vector_store_hnsw_index
     ON vector_store USING hnsw (embedding vector_cosine_ops);
+
+SELECT pg_advisory_xact_lock(hashtext(:documentKey));
